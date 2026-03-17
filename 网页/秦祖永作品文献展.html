@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>秦祖永 · 桐阴论画 | 清初六家·画学宗师</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5efe6;
+            background-image: url('data:image/svg+xml;utf8,<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M20 20 Q 40 10, 60 30 T 100 40" stroke="%23c9bbaa" fill="none" stroke-width="0.4" opacity="0.4"/><path d="M90 80 Q 70 75, 50 95 T 10 90" stroke="%23b5a58f" fill="none" stroke-width="0.4" opacity="0.3"/><circle cx="30" cy="70" r="3" fill="%23b5a58f" opacity="0.1"/><circle cx="80" cy="30" r="5" fill="%23907f66" opacity="0.1"/></svg>');
+            font-family: "Noto Serif SC", "宋体", "SimSun", "华文宋体", "Times New Roman", serif;
+            color: #2e2b23;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: rgba(249, 242, 231, 0.8);
+            backdrop-filter: blur(1px);
+            box-shadow: 0 0 40px rgba(0,0,0,0.05);
+        }
+
+        /* 印章样式 */
+        .seal {
+            display: inline-block;
+            border: 1.5px solid #a0522d;
+            color: #a0522d;
+            padding: 0.2rem 1.2rem;
+            font-size: 0.85rem;
+            font-family: "篆书", "华文篆书", "LiSu", "KaiTi", serif;
+            transform: rotate(-1deg);
+            opacity: 0.8;
+            margin: 0 0.3rem;
+            border-radius: 2px;
+            background: rgba(249, 237, 220, 0.3);
+        }
+
+        /* 竖排文字 */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-size: 0.9rem;
+            color: #7f6e58;
+            letter-spacing: 0.3rem;
+            line-height: 1.4;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 350;
+            text-align: center;
+            margin: 1rem 0 0.2rem;
+            color: #3a3229;
+            letter-spacing: 0.5rem;
+            position: relative;
+            font-family: "Noto Serif SC", "华文楷体", "KaiTi", "楷体", serif;
+        }
+
+        h1:after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 2px;
+            background: #b59a78;
+            margin: 1.2rem auto 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 350;
+            margin: 3rem 0 1.5rem;
+            padding-left: 1.2rem;
+            border-left: 6px solid #b59a78;
+            color: #463c2f;
+            font-family: "Noto Serif SC", "华文楷体", "KaiTi", serif;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin: 2.2rem 0 1rem;
+            color: #594e3d;
+            border-bottom: 2px dotted #c7b194;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            margin: 1.8rem 0 0.8rem;
+            color: #685e4c;
+            font-weight: 400;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-indent: 2em;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        /* ===== 作品展示区域 ===== */
+        .gallery {
+            margin: 2.5rem 0;
+        }
+
+        /* 单独一行的作品 - 最大宽度 */
+        .art-card.solo-full {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .art-card.solo-full img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            border: 1px solid #ccbb9f;
+            background: #e7ddce;
+        }
+
+        .art-card.solo-full .title {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: #3f372d;
+            margin-top: 0.8rem;
+            padding-bottom: 0.2rem;
+            border-bottom: 1px dashed #d6c6af;
+            text-align: center;
+        }
+
+        .art-card.solo-full .meta {
+            color: #7f715c;
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+            text-align: center;
+        }
+
+        /* 作品行容器 */
+        .row-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 作品行 - 使用flex布局 */
+        .art-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        /* 基础卡片样式 */
+        .art-card {
+            background: #faf5eb;
+            border: 1px solid #e2d3be;
+            padding: 1.2rem 1rem 1rem;
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .art-card:hover {
+            box-shadow: 8px 8px 16px rgba(0,0,0,0.06);
+            border-color: #b59a78;
+        }
+
+        /* 图片 */
+        .art-card img {
+            display: block;
+            width: auto;
+            border: 1px solid #ccbb9f;
+            background: #e7ddce;
+        }
+
+        .art-card .title {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: #3f372d;
+            margin-top: 0.8rem;
+            padding-bottom: 0.2rem;
+            border-bottom: 1px dashed #d6c6af;
+            text-align: center;
+        }
+
+        .art-card .meta {
+            color: #7f715c;
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+            text-align: center;
+        }
+
+        /* ===== 精确控制每行缩放 ===== */
+
+        /* 第1-2行：仿黄子久、春山积翠 - 单独行，自适应 */
+        
+        /* 第3行：山水册页 + 山居论道 - 缩小一点（350px） */
+        #row1 .art-card img {
+            height: 350px;
+        }
+
+        /* 第4行：水绘园图 + 草堂读书图 + 水村山郭图 - 缩小一点（350px） */
+        #row2 .art-card img {
+            height: 350px;
+        }
+
+        /* 第5行：层峦耸翠 + 山水 - 放大0.5倍（600px） */
+        #row3 .art-card img {
+            height: 600px;
+        }
+
+        /* 第6行及以后：从春山暖翠开始，每行放大1倍（800px） */
+        #row4 .art-card img,
+        #row5 .art-card img,
+        #row6 .art-card img,
+        #row7 .art-card img {
+            height: 800px;
+        }
+
+        /* 人物扇面 - 原始比例，分两行居中 */
+        .fan-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .fan-row {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .fan-row .art-card {
+            max-width: 600px;
+        }
+
+        .fan-row .art-card img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 1400px) {
+            #row3 .art-card img {
+                height: 500px;
+            }
+            #row4 .art-card img,
+            #row5 .art-card img,
+            #row6 .art-card img,
+            #row7 .art-card img {
+                height: 700px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            #row1 .art-card img,
+            #row2 .art-card img {
+                height: 300px;
+            }
+            #row3 .art-card img {
+                height: 450px;
+            }
+            #row4 .art-card img,
+            #row5 .art-card img,
+            #row6 .art-card img,
+            #row7 .art-card img {
+                height: 600px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .art-row {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            #row1 .art-card img,
+            #row2 .art-card img {
+                height: 280px;
+            }
+            #row3 .art-card img {
+                height: 400px;
+            }
+            #row4 .art-card img,
+            #row5 .art-card img,
+            #row6 .art-card img,
+            #row7 .art-card img {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .art-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            .art-card img {
+                height: auto !important;
+                width: 100%;
+            }
+            .fan-row .art-card {
+                max-width: 100%;
+            }
+        }
+
+        /* ===== 印章图片区域 ===== */
+        .seal-images {
+            margin: 2rem 0 3rem;
+        }
+
+        .seal-image-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            justify-content: flex-start;
+        }
+
+        .seal-image-card {
+            background: #faf5eb;
+            border: 1px solid #e2d3be;
+            padding: 1rem;
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+            flex: 0 1 auto;
+            width: calc(16.666% - 1.25rem);  /* 一行6张 */
+            min-width: 100px;
+        }
+
+        .seal-image-card:hover {
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.05);
+            border-color: #b59a78;
+        }
+
+        .seal-image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #ccbb9f;
+            background: #fff;
+        }
+
+        .seal-image-title {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5f4d38;
+            margin-top: 0.5rem;
+            font-family: "Noto Serif SC", serif;
+        }
+
+        @media (max-width: 1000px) {
+            .seal-image-card {
+                width: calc(33.333% - 1rem);  /* 平板一行3张 */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .seal-image-card {
+                width: calc(50% - 0.75rem);  /* 手机一行2张 */
+            }
+        }
+
+        /* ===== 表格样式 - 文字居中 ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 2rem 0;
+            background: #faf5eb;
+            border: 1px solid #dad0bd;
+            border-radius: 2px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 500px;
+        }
+
+        th {
+            background: #dcccb6;
+            color: #2f2a1f;
+            font-weight: 500;
+            padding: 0.9rem 1rem;
+            font-family: "Noto Serif SC", serif;
+            letter-spacing: 0.03rem;
+            text-align: center;  /* 表头文字居中 */
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #e4dacb;
+            color: #3f392f;
+            text-align: center;  /* 单元格文字居中 */
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 印章区块 */
+        .seal-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #f4ebe0;
+            padding: 2rem;
+            border: 1px solid #d6c6af;
+            margin: 2.5rem 0;
+            justify-content: center;
+        }
+
+        .seal-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 90px;
+        }
+
+        .seal-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #a0522d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0522d;
+            font-size: 0.9rem;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            margin-bottom: 0.8rem;
+            background: #f9efe0;
+            box-shadow: inset 0 0 8px #e5cdad;
+            font-family: "篆书", "华文篆书", serif;
+        }
+
+        .seal-label {
+            font-size: 0.9rem;
+            color: #5f4d38;
+        }
+
+        /* 引文/题跋风格 */
+        .inscription {
+            font-size: 1.1rem;
+            background: #f4ede2;
+            padding: 1.5rem 2.5rem;
+            border-left: 5px solid #b59a78;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: #4e453a;
+            font-family: "Noto Serif SC", "楷体", serif;
+        }
+
+        .inscription:before {
+            content: "“";
+            font-size: 2rem;
+            color: #b59a78;
+            margin-right: 0.3rem;
+        }
+
+        .inscription:after {
+            content: "”";
+            font-size: 2rem;
+            color: #b59a78;
+            margin-left: 0.3rem;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 2rem 0 1rem;
+            text-align: center;
+            border-top: 2px solid #d9cbb8;
+            color: #7f6e5a;
+            font-size: 0.95rem;
+        }
+
+        .note-box {
+            background: #efe7db;
+            border: 1px dashed #b59a78;
+            padding: 1rem;
+            margin: 1rem 0 2rem;
+            color: #5f4d38;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 卷首装饰 -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: -1rem;">
+            <span class="vertical-text">清 · 桐阴</span>
+            <span style="font-size: 1rem; color: #7b623f;">楞烟外史 · 逸芬</span>
+            <span class="vertical-text">画学心印</span>
+        </div>
+        
+        <h1>秦祖永</h1>
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <span class="seal">桐阴论画</span>
+            <span class="seal">逸芬心赏</span>
+            <span class="seal">邻烟藏物</span>
+            <span class="seal">私淑西庐</span>
+        </div>
+
+               <!-- 图片使用说明 - 已隐藏 -->
+        <div class="note-box" style="display: none;">
+            <strong>📌 精确缩放控制：</strong><br>
+            • 第1-2行：仿黄子久、春山积翠 - 单独行，自适应<br>
+            • 第3行：山水册页 + 山居论道 - 350px<br>
+            • 第4行：水绘园图 + 草堂读书图 + 水村山郭图 - 350px<br>
+            • 第5行：层峦耸翠 + 山水 - 600px<br>
+            • 第6-9行：从春山暖翠开始 - 800px<br>
+            • 人物扇面：原始比例，分两行居中
+        </div>
+
+        <!-- 一、生平 -->
+        <h2>一、秦祖永其人</h2>
+        <p>秦祖永，生于道光五年（1825年），卒于光绪十年（1884年），江苏梁溪(今无锡)人，字逸芬，又字撷芬，号桐阴、桐阴生、逸道人、楞烟、邻烟、邻烟外史等。秦祖永曾在大梁(今河南开封)为官，后担任广东碧甲盐场大使。秦祖永研究画学理论，同时善书画，在博览诸家的同时跟随王时敏，颇得其髓。《清史稿》评其画“祖永画亦并有法”。秦祖永喜好收藏，精于鉴赏，著有《桐阴论画》《桐阴画诀》，编纂《画学心印》《七家印跋》等。</p>
+
+        <!-- 二、绘画风格 -->
+        <h2>二、秦祖永绘画风格</h2>
+        <p>秦祖永师承娄东画派，崇尚摹习古人笔墨，以传统为师。娄东画派主要继承董其昌的画学理念，其审美趣味契合帝王、士大夫及文人的品味。秦祖永身处娄东画派衰微期，其画学思想深植于娄东传统。但正是这一衰落背景，使他得以继承盛大士等人突破正统藩篱、兼容诸家的变革思想。在绘画实践上，秦祖永虽承袭了娄东画派的笔墨技法与意境追求，却也沿袭了自王昱以来用笔干枯的积弊，因此被王世襄视为娄东“末流中之尤弱者”，甚至断言其作品“若使麓台（王原祁）见，必不许之为弟子也”。由此可见，秦祖永的画学思想源于娄东画派，并在此基础上有所创新发展，其理论建构与笔墨实践的核心底色，仍具有鲜明的娄东画派特征。</p>
+
+        <!-- 三、绘画作品 -->
+        <h2>三、秦祖永绘画</h2>
+        <p>《仿黄子久山水》（即《夏日山居图》）题跋云：“一峯老人源本宋人，但于林下水边，沙碛木末，辄加留意，归于无笔不灵，无笔不趣，在宋法又开生面矣。庚辰夏六月，写于碧甲署斋”，明确揭示了其由王时敏上溯至黄公望的师承脉络。该画构图借鉴黄公望《富春山居图》的段落式布局，但进行了简化与重构。画面山体布局主次分明，一条隐伏的“龙脉”自右下方向左上方蜿蜒攀升，统领全局。秦祖永并未追求景物层叠堆砌，而是在山峦之间留出较多虚空，或为云气，或为水域，使气息流通，无迫塞之感。近、中、远景过渡自然，通过山径、溪流、屋舍巧妙点缀形成连接。这种在正统“龙脉”框架内追求疏朗气韵的构图方式，反映了秦祖永在谨守法度之余，对“静逸”“清旷”意境的主观追求，可视为其个人风格在构图上的体现。此作整体结构追求浑沦，笔墨干湿并重，深得王时敏“苍润浑古”之韵，而疏朗的构图与披麻皴的运用，则是对黄公望“平淡天真”意趣的进一步萃取。</p>
+
+        <div class="gallery">
+            <!-- 第1行：仿黄子久山水（单独一行，最大） -->
+            <div class="art-card solo-full">
+                <img src="images/work1.jpg" alt="仿黄子久山水">
+                <div class="title">仿黄子久山水</div>
+                <div class="meta">1880年 · 95×42cm · 纸本</div>
+            </div>
+
+            <!-- 第2行：春山积翠图（单独一行，等宽） -->
+            <div class="art-card solo-full">
+                <img src="images/work17.jpg" alt="春山积翠图">
+                <div class="title">春山积翠图</div>
+                <div class="meta">30×127cm · 手卷</div>
+            </div>
+
+            <!-- 第3行：山水册页 + 山居论道（350px） -->
+            <div class="row-container">
+                <div class="art-row" id="row1">
+                    <div class="art-card">
+                        <img src="images/work5.jpg" alt="山水册页">
+                        <div class="title">山水册页</div>
+                        <div class="meta">1875年 · 36×31cm×6</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work6.jpg" alt="山居论道">
+                        <div class="title">山居论道</div>
+                        <div class="meta">68×118cm · 立轴</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第4行：水绘园图 + 草堂读书图 + 水村山郭图（350px） -->
+            <div class="row-container">
+                <div class="art-row" id="row2">
+                    <div class="art-card">
+                        <img src="images/work2.jpg" alt="水绘园图">
+                        <div class="title">水绘园图</div>
+                        <div class="meta">34×34.5cm · 册页</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work3.jpg" alt="草堂读书图">
+                        <div class="title">草堂读书图</div>
+                        <div class="meta">21×30cm · 扇面</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work4.jpg" alt="水村山郭图">
+                        <div class="title">水村山郭图</div>
+                        <div class="meta">34×34cm · 镜心</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第5行：层峦耸翠 + 山水（600px） -->
+            <div class="row-container">
+                <div class="art-row" id="row3">
+                    <div class="art-card">
+                        <img src="images/work7.jpg" alt="层峦耸翠">
+                        <div class="title">层峦耸翠</div>
+                        <div class="meta">1872年 · 27.5×370cm · 手卷</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work8.jpg" alt="山水">
+                        <div class="title">山水</div>
+                        <div class="meta">91×60.5cm</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第6行：春山暖翠 + 苍翠秀林图（800px） -->
+            <div class="row-container">
+                <div class="art-row" id="row4">
+                    <div class="art-card">
+                        <img src="images/work9.jpg" alt="春山暖翠">
+                        <div class="title">春山暖翠</div>
+                        <div class="meta">1868年 · 101×53cm</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work10.jpg" alt="苍翠秀林图">
+                        <div class="title">苍翠秀林图</div>
+                        <div class="meta">1869年 · 96×35.5cm</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第7行：溪亭清话图 + 仿古山水图（800px） -->
+            <div class="row-container">
+                <div class="art-row" id="row5">
+                    <div class="art-card">
+                        <img src="images/work11.jpg" alt="溪亭清话图">
+                        <div class="title">溪亭清话图</div>
+                        <div class="meta">1875年 · 139.5×56cm</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work12.jpg" alt="仿古山水图">
+                        <div class="title">仿古山水图</div>
+                        <div class="meta">1873年 · 79.5×41.8cm</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第8行：流泉清壑 + 山水斗方八屏（800px） -->
+            <div class="row-container">
+                <div class="art-row" id="row6">
+                    <div class="art-card">
+                        <img src="images/work13.jpg" alt="流泉清壑">
+                        <div class="title">流泉清壑</div>
+                        <div class="meta">1866年 · 103×33cm</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work16.jpg" alt="山水斗方八屏">
+                        <div class="title">山水斗方八屏</div>
+                        <div class="meta">1882年 · 26×34cm×8</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第9行：关山秋霁 + 垂钓图（800px） -->
+            <div class="row-container">
+                <div class="art-row" id="row7">
+                    <div class="art-card">
+                        <img src="images/work14.jpg" alt="关山秋霁">
+                        <div class="title">关山秋霁</div>
+                        <div class="meta">1881年 · 92×37cm</div>
+                    </div>
+                    <div class="art-card">
+                        <img src="images/work15.jpg" alt="垂钓图">
+                        <div class="title">垂钓图</div>
+                        <div class="meta">119.5×32cm · 立轴</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第10-11行：两幅人物扇面 - 分两行居中，原始比例 -->
+            <div class="fan-section">
+                <div class="fan-row">
+                    <div class="art-card">
+                        <img src="images/work18.jpg" alt="人物扇面">
+                        <div class="title">人物扇面</div>
+                        <div class="meta">18×51cm</div>
+                    </div>
+                </div>
+                <div class="fan-row">
+                    <div class="art-card">
+                        <img src="images/work19.jpg" alt="人物扇面">
+                        <div class="title">人物扇面</div>
+                        <div class="meta">18×53cm</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- 四、印章 -->
+<h2>四、秦祖永印章</h2>
+
+<!-- 名款印部分 -->
+<h3>名款印</h3>
+<p>秦祖永的名款印，一般以姓名字号、斋馆名号等客观信息入篆，能够凸显印章的凭信属性，用以表示秦祖永对于印章的所有权。姓名字号印占据秦祖永藏印绝大多数，据其印文内容，包括了以姓为印（如“秦”）；以字为印（如“逸芬”）；以号为印（如“邻烟”“邻烟藏物”“邻烟清玩”“逸道人”）：以名为印（如“祖永”“祖永之印”“祖永印信”“祖永小印”）；以名、字连用（如“祖永逸芬”）；以两号连用（如“楞烟外史”）；以姓、号连用（如“秦氏邻烟”）或姓、名共篆一印（如“秦祖永”）。</p>
+
+<!-- 名款印图片 - 一行6张，共61张 -->
+<div class="seal-images">
+    <!-- 第一行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan1.jpg" alt="楞烟外史-1"><div class="seal-image-title">楞烟外史-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan2.jpg" alt="楞烟外史-2"><div class="seal-image-title">楞烟外史-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan3.jpg" alt="楞烟外史-3"><div class="seal-image-title">楞烟外史-3</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan4.jpg" alt="楞烟外史-4"><div class="seal-image-title">楞烟外史-4</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan5.jpg" alt="梁溪秦氏"><div class="seal-image-title">梁溪秦氏</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan6.jpg" alt="邻烟-1"><div class="seal-image-title">邻烟-1</div></div>
+    </div>
+    <!-- 第二行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan7.jpg" alt="邻烟-2"><div class="seal-image-title">邻烟-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan8.jpg" alt="邻烟-3"><div class="seal-image-title">邻烟-3</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan9.jpg" alt="邻烟-4"><div class="seal-image-title">邻烟-4</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan10.jpg" alt="邻烟-5"><div class="seal-image-title">邻烟-5</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan11.jpg" alt="邻烟-6"><div class="seal-image-title">邻烟-6</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan12.jpg" alt="邻烟-7"><div class="seal-image-title">邻烟-7</div></div>
+    </div>
+    <!-- 第三行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan13.jpg" alt="邻烟-8"><div class="seal-image-title">邻烟-8</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan14.jpg" alt="秦-1"><div class="seal-image-title">秦-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan15.jpg" alt="秦-2"><div class="seal-image-title">秦-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan16.jpg" alt="秦氏邻烟"><div class="seal-image-title">秦氏邻烟</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan17.jpg" alt="秦祖永印-1"><div class="seal-image-title">秦祖永印-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan18.jpg" alt="秦祖永印-2"><div class="seal-image-title">秦祖永印-2</div></div>
+    </div>
+    <!-- 第四行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan19.jpg" alt="秦祖永印-3"><div class="seal-image-title">秦祖永印-3</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan20.jpg" alt="秦祖永印-4"><div class="seal-image-title">秦祖永印-4</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan21.jpg" alt="桐阴"><div class="seal-image-title">桐阴</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan22.jpg" alt="桐阴馆印-1"><div class="seal-image-title">桐阴馆印-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan23.jpg" alt="桐阴馆印-2"><div class="seal-image-title">桐阴馆印-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan24.jpg" alt="桐阴馆印-3"><div class="seal-image-title">桐阴馆印-3</div></div>
+    </div>
+    <!-- 第五行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan25.jpg" alt="桐阴生-1"><div class="seal-image-title">桐阴生-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan26.jpg" alt="桐阴生-2"><div class="seal-image-title">桐阴生-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan27.jpg" alt="撷芬-1"><div class="seal-image-title">撷芬-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan28.jpg" alt="撷芬-1"><div class="seal-image-title">撷芬-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan29.jpg" alt="撷芬-2"><div class="seal-image-title">撷芬-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan30.jpg" alt="叶芬"><div class="seal-image-title">叶芬</div></div>
+    </div>
+    <!-- 第六行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan31.jpg" alt="逸道人-1"><div class="seal-image-title">逸道人-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan32.jpg" alt="逸道人-2"><div class="seal-image-title">逸道人-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan33.jpg" alt="逸道人-3"><div class="seal-image-title">逸道人-3</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan34.jpg" alt="逸芬-1"><div class="seal-image-title">逸芬-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan35.jpg" alt="逸芬-2"><div class="seal-image-title">逸芬-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan36.jpg" alt="逸芬-3"><div class="seal-image-title">逸芬-3</div></div>
+    </div>
+    <!-- 第七行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan37.jpg" alt="逸芬-4"><div class="seal-image-title">逸芬-4</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan38.jpg" alt="逸芬-5"><div class="seal-image-title">逸芬-5</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan39.jpg" alt="逸芬-6"><div class="seal-image-title">逸芬-6</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan40.jpg" alt="逸芬-7"><div class="seal-image-title">逸芬-7</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan41.jpg" alt="逸芬-8"><div class="seal-image-title">逸芬-8</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan42.jpg" alt="逸翁"><div class="seal-image-title">逸翁</div></div>
+    </div>
+    <!-- 第八行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan43.jpg" alt="祖永-1"><div class="seal-image-title">祖永-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan44.jpg" alt="祖永-2"><div class="seal-image-title">祖永-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan45.jpg" alt="祖永-3"><div class="seal-image-title">祖永-3</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan46.jpg" alt="祖永-4"><div class="seal-image-title">祖永-4</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan47.jpg" alt="祖永-5"><div class="seal-image-title">祖永-5</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan48.jpg" alt="祖永日利"><div class="seal-image-title">祖永日利</div></div>
+    </div>
+    <!-- 第九行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan49.jpg" alt="祖永私印-1"><div class="seal-image-title">祖永私印-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan50.jpg" alt="祖永私印-2"><div class="seal-image-title">祖永私印-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan51.jpg" alt="祖永私印-3"><div class="seal-image-title">祖永私印-3</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan52.jpg" alt="祖永私印-4"><div class="seal-image-title">祖永私印-4</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan53.jpg" alt="祖永私印-5"><div class="seal-image-title">祖永私印-5</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan54.jpg" alt="祖永小隐"><div class="seal-image-title">祖永小隐</div></div>
+    </div>
+    <!-- 第十行 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/mingkuan55.jpg" alt="祖永印信-1"><div class="seal-image-title">祖永印信-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan56.jpg" alt="祖永印信-2"><div class="seal-image-title">祖永印信-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan57.jpg" alt="祖永之印-1"><div class="seal-image-title">祖永之印-1</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan58.jpg" alt="祖永之印-2"><div class="seal-image-title">祖永之印-2</div></div>
+        <div class="seal-image-card"><img src="images/seal/mingkuan59.jpg" alt="祖永之印-3"><div class="seal-image-title">祖永之印-3</div></div>
+        <!-- 这里只有59张，第6个位置留空 -->
+        <div class="seal-image-card" style="visibility: hidden;"></div>
+    </div>
+</div>
+
+<!-- 藏鉴印部分 -->
+<h3>藏鉴印</h3>
+<p>其次是秦祖永的藏鉴印，藏鉴印通常由藏家名款(姓名字号、斋馆之名或二者兼备)缀以具体的藏鉴活动、对象而成，因而也具有明确的凭信功能。依照收藏家对于绘画等藏品的观照程度，藏鉴印又可分为收藏印和鉴赏校读印。收藏印是泛指一般性的收藏，重在标识藏品的所有权，常缀以“藏”“收藏”“珍藏”“藏书”“图书”“书籍”“图籍”“金石书画”等字样，如“邻烟藏物”“梁溪秦氏拥书楼收藏书画印”等；鉴赏校读印是指秦祖永将收藏活动中的对藏品的喜爱程度反映在印章中，如“邻烟清玩”“逸芬心赏”“秦祖永宝藏印”等等。</p>
+
+<!-- 藏鉴印图片 - 一行6张，共6张（只有一行） -->
+<div class="seal-images">
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/cangjian1.jpg" alt="梁溪秦氏拥书楼收藏书画印"><div class="seal-image-title">梁溪秦氏拥书楼收藏书画印</div></div>
+        <div class="seal-image-card"><img src="images/seal/cangjian2.jpg" alt="邻烟藏物"><div class="seal-image-title">邻烟藏物</div></div>
+        <div class="seal-image-card"><img src="images/seal/cangjian3.jpg" alt="邻烟清玩"><div class="seal-image-title">邻烟清玩</div></div>
+        <div class="seal-image-card"><img src="images/seal/cangjian4.jpg" alt="秦祖永宝藏印"><div class="seal-image-title">秦祖永宝藏印</div></div>
+        <div class="seal-image-card"><img src="images/seal/cangjian5.jpg" alt="逸芬心赏"><div class="seal-image-title">逸芬心赏</div></div>
+        <div class="seal-image-card"><img src="images/seal/cangjian6.jpg" alt="拥书楼"><div class="seal-image-title">拥书楼</div></div>
+    </div>
+</div>
+
+<!-- 闲章部分 -->
+<h3>闲章</h3>
+<p>最后是闲章，秦祖永所使用和收藏的闲章，如“私淑西庐”、“臣有书画癖”、“平生金石结良朋”、“书癖”、“茶熟香温且自看”等，即从多维度反映出其艺术宗尚、收藏兴趣与精神追求。这些闲章远远超出了简单的物权标识功能，更可被视作其艺术观念与审美取向的物质化凝结。</p>
+
+<!-- 闲章图片 - 一行6张，共10张（两行） -->
+<div class="seal-images">
+    <!-- 第一行：6张 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/xian1.jpg" alt="茶熟香温且自看"><div class="seal-image-title">茶熟香温且自看</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian2.jpg" alt="臣有书画癖"><div class="seal-image-title">臣有书画癖</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian3.jpg" alt="丹青不知老将至"><div class="seal-image-title">丹青不知老将至</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian4.jpg" alt="家在梁溪深处"><div class="seal-image-title">家在梁溪深处</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian5.jpg" alt="家在桃溪深处"><div class="seal-image-title">家在桃溪深处</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian6.jpg" alt="平生金石结良朋"><div class="seal-image-title">平生金石结良朋</div></div>
+    </div>
+    <!-- 第二行：4张，后面留两个空位 -->
+    <div class="seal-image-row">
+        <div class="seal-image-card"><img src="images/seal/xian7.jpg" alt="晴窗一日几回看"><div class="seal-image-title">晴窗一日几回看</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian8.jpg" alt="声白"><div class="seal-image-title">声白</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian9.jpg" alt="书癖"><div class="seal-image-title">书癖</div></div>
+        <div class="seal-image-card"><img src="images/seal/xian10.jpg" alt="私淑西庐"><div class="seal-image-title">私淑西庐</div></div>
+        <!-- 留两个空位保持一行6张的布局 -->
+        <div class="seal-image-card" style="visibility: hidden;"></div>
+        <div class="seal-image-card" style="visibility: hidden;"></div>
+    </div>
+</div>
+
+        <!-- 五、著作 -->
+        <h2>五、秦祖永著作</h2>
+        
+        <h3>《桐阴论画》</h3>
+        <p>《桐阴论画初编》成书于同治三年（1864年），《二编》《三编》成书于光绪六年（1880年），刊于光绪八年（1882年）。《初编》三卷，记录明季至道光年间画家，首卷十六人，上下卷各五十二人，最后女性画家四人。《二编》上下卷各六十人（明季至康熙），《三编》上下卷各六十人（雍正至道光）。秦祖永依己见点评，分“神逸妙能”四品，借“大家”“名家”概念区分气韵格律。每位画家后列有小传。书中多四字短句，语言简洁，富有韵律。</p>
+        
+        <h4>《桐阴论画》版本统计</h4>
+        <!-- 桐阴论画版本统计表格 - 文字居中 -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>年份</th>
+                        <th>版本</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1864年</td><td>朱墨套印本初编</td></tr>
+                    <tr><td>1866年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1877年</td><td>巾箱套印本</td></tr>
+                    <tr><td>1878年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1879年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1882年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1910年</td><td>上海书画会石印本</td></tr>
+                    <tr><td>1918年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>1925年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>1936年</td><td>世界书局刊朱剑芒辑《艺林名著丛刊》排印本</td></tr>
+                    <tr><td>近代</td><td>余觉抄本</td></tr>
+                    <tr><td>近代</td><td>日本鱼菜园翻刻本</td></tr>
+                    <tr><td>近代</td><td>《画论丛刊》本</td></tr>
+                    <tr><td>近代</td><td>旅顺博物馆藏罗振玉、罗继祖批点本《桐阴论画初编》</td></tr>
+                    <tr><td>近代</td><td>余平点校本</td></tr>
+                    <tr><td>近代</td><td>黄亚卓点校本</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>《桐阴画诀》</h3>
+        <p>又名《绘事津梁》，同治初年为一卷刊本，光绪年间成两卷，后人将原刊一卷整理为上卷，余下两卷为下卷，下卷附《论赏鉴》。专述山水画法，含执笔、用墨，及画石、树、山、水、苔藓等，正文后附批注，为秦祖永对前人理论的总结和个人经验之谈，适合初学入门。</p>
+        
+        <h4>《桐阴画诀》版本统计</h4>
+        <!-- 桐阴画诀版本统计表格 - 文字居中 -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>年份</th>
+                        <th>版本</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1864年</td><td>《桐阴论画》附刻本</td></tr>
+                    <tr><td>1878年</td><td>《画学心印》附刻本</td></tr>
+                    <tr><td>1910年</td><td>上海书画会石印本</td></tr>
+                    <tr><td>1918年</td><td>扫叶山房本《桐阴论画》附中分为上下卷</td></tr>
+                    <tr><td>1925年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>近代</td><td>中国书画会本</td></tr>
+                    <tr><td>近代</td><td>《藏修书屋》本</td></tr>
+                    <tr><td>近代</td><td>《芋圆丛书》本</td></tr>
+                    <tr><td>近代</td><td>《翠琅玕馆丛书》本</td></tr>
+                    <tr><td>近代</td><td>《美术丛书》本</td></tr>
+                    <tr><td>近代</td><td>台北《中国学术名著第五辑》本</td></tr>
+                    <tr><td>近代</td><td>南京图书馆藏抄本</td></tr>
+                    <tr><td>近代</td><td>《清瘦阁读画十八种》本</td></tr>
+                    <tr><td>近代</td><td>日本翻刻本</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>《画学心印》</h3>
+        <p>编于1853年，成书于1874年，共八卷，摘录晋至清初诸家画学理论，是一本私人丛辑。内含顾恺之《画评》、张彦远《历代名画记》、王维《山水诀》《山水论》、郭熙《画训》、米芾《西园雅集记》、黄公望《山水树石论九则》、赵孟頫《论画》、董其昌《画眼》、龚贤《画诀》、笪重光《画筌》、恽格《瓯香馆画跋》、方薰《山静居论画》等，页眉处有秦祖永批语。</p>
+        
+        <h4>《画学心印》版本统计</h4>
+        <!-- 画学心印版本统计表格 - 文字居中 -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>年份</th>
+                        <th>版本</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1864年</td><td>家刊本</td></tr>
+                    <tr><td>1878年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1925年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>1937年</td><td>商务印书馆《万有文库》铅刻本</td></tr>
+                    <tr><td>1968年</td><td>上海商务印书馆《国学基本丛书》排印本</td></tr>
+                    <tr><td>1996年</td><td>上海古籍出版社本</td></tr>
+                    <tr><td>2015年</td><td>新疆电子音像出版社本</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 题跋 -->
+        <div class="inscription">
+            <span>一峯老人源本宋人，但于林下水边，沙碛木末，辄加留意，归于无笔不灵，无笔不趣，在宋法又开生面矣。</span>
+            <div style="text-align: right; margin-top: 0.8rem; font-size: 0.95rem;">—— 秦祖永 题《仿黄子久山水》</div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer>
+            <p class="no-indent" style="text-align: center; font-size: 1.1rem;">梁溪 秦祖永 · 桐阴论画 逸芬心赏</p>
+            <p class="no-indent" style="text-align: center; margin: 0.5rem 0;">清 · 画学正脉 娄东遗韵</p>
+            <p class="no-indent" style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.8; display: none;">✽ 所有印章图片一行6张 ✽</p>
+        </footer>
+    </div>
+</body>
+</html>
