@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秦祖永 · 著作版本</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5efe6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(200, 180, 150, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 90% 70%, rgba(150, 120, 90, 0.08) 0%, transparent 25%);
+            font-family: "Noto Serif SC", "宋体", "SimSun", serif;
+            color: #2e2b23;
+            line-height: 1.8;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 动态墨迹 */
+        .ink-drop {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 30% 30%, rgba(60, 40, 20, 0.1), transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ink-drop-1 { top: 10%; left: 5%; }
+        .ink-drop-2 { bottom: 15%; right: 8%; width: 400px; height: 400px; animation-delay: -5s; }
+        .ink-drop-3 { top: 40%; right: 15%; width: 200px; height: 200px; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 30px) scale(0.95); }
+        }
+
+        /* 毛笔笔触 */
+        .brush-stroke {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .stroke-1 {
+            top: 20%;
+            left: 0;
+            width: 300px;
+            height: 10px;
+            background: linear-gradient(90deg, transparent, #8b7d6b, transparent);
+            filter: blur(3px);
+            transform: rotate(-5deg);
+            animation: brushMove 15s infinite;
+        }
+
+        .stroke-2 {
+            bottom: 30%;
+            right: 0;
+            width: 400px;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, #7f6e58, transparent);
+            filter: blur(3px);
+            transform: rotate(10deg);
+            animation: brushMove 18s infinite reverse;
+        }
+
+        @keyframes brushMove {
+            0% { transform: translateX(-100%) rotate(-5deg); opacity: 0; }
+            20% { opacity: 0.3; }
+            80% { opacity: 0.3; }
+            100% { transform: translateX(100%) rotate(-5deg); opacity: 0; }
+        }
+
+        /* 研磨动画 */
+        .ink-stone {
+            position: fixed;
+            bottom: 10%;
+            left: 5%;
+            width: 100px;
+            height: 60px;
+            border: 2px solid rgba(139, 125, 107, 0.2);
+            border-radius: 50%;
+            animation: grind 8s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ink-stone::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(60, 40, 20, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: inkMove 8s infinite;
+        }
+
+        @keyframes grind {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            75% { transform: rotate(-5deg) scale(0.95); }
+        }
+
+        @keyframes inkMove {
+            0%, 100% { left: 30%; }
+            50% { left: 70%; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 3rem;
+            background-color: rgba(249, 242, 231, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(181, 154, 120, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 返回首页按钮 */
+        .back-home {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #7f6e58;
+            text-decoration: none;
+            border: 1px solid #b59a78;
+            padding: 0.5rem 1.8rem;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            letter-spacing: 0.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-home::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(181, 154, 120, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .back-home:hover {
+            background: #b59a78;
+            color: #f5efe6;
+            transform: translateX(-5px);
+        }
+
+        .back-home:hover::before {
+            left: 100%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 350;
+            margin: 2rem 0 1.5rem;
+            padding-left: 1.2rem;
+            border-left: 6px solid #b59a78;
+            color: #463c2f;
+            font-family: "Noto Serif SC", "华文楷体", serif;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 350;
+            margin: 2.5rem 0 1rem;
+            color: #594e3d;
+            border-bottom: 2px dotted #c7b194;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem;
+            color: #685e4c;
+            font-weight: 400;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-indent: 2em;
+            font-size: 1.1rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 表格样式 */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 2rem 0 3rem;
+            background: #faf5eb;
+            border: 1px solid #dad0bd;
+            border-radius: 2px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 600px;
+        }
+
+        th {
+            background: #dcccb6;
+            color: #2f2a1f;
+            font-weight: 500;
+            padding: 0.9rem 1rem;
+            font-family: "Noto Serif SC", serif;
+            text-align: center;
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #e4dacb;
+            color: #3f392f;
+            text-align: center;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #efe7db;
+        }
+
+        /* 右侧悬浮目录 */
+        .side-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #b59a78;
+            opacity: 0.3;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-dot:hover {
+            opacity: 0.9;
+            transform: scale(1.6);
+            background: #8b5a2b;
+        }
+
+        .nav-dot.active {
+            opacity: 1;
+            transform: scale(1.6);
+            background: #8b5a2b;
+            box-shadow: 0 0 15px #b59a78;
+            animation: dotPulse 2s infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 10px #b59a78; }
+            50% { box-shadow: 0 0 20px #b59a78; }
+        }
+
+        .nav-dot::after {
+            content: attr(data-title);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(250, 245, 235, 0.95);
+            padding: 0.4rem 1.2rem;
+            border: 1px solid #b59a78;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #3a3229;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .nav-dot:hover::after {
+            opacity: 1;
+            right: 30px;
+        }
+
+        /* 手机适配 */
+        @media (max-width: 700px) {
+            .container { padding: 2rem 1.5rem; margin: 1rem; }
+            .side-nav { right: 0.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            h4 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="ink-drop ink-drop-1"></div>
+    <div class="ink-drop ink-drop-2"></div>
+    <div class="ink-drop ink-drop-3"></div>
+    <div class="brush-stroke stroke-1"></div>
+    <div class="brush-stroke stroke-2"></div>
+    <div class="ink-stone"></div>
+
+    <!-- 右侧悬浮目录 -->
+    <div class="side-nav">
+        <div class="nav-dot" data-title="首页" onclick="location.href='index.html'"></div>
+        <div class="nav-dot" data-title="秦祖永其人" onclick="location.href='life.html'"></div>
+        <div class="nav-dot" data-title="绘画风格" onclick="location.href='style.html'"></div>
+        <div class="nav-dot" data-title="绘画作品" onclick="location.href='works.html'"></div>
+        <div class="nav-dot" data-title="印章谱录" onclick="location.href='seals.html'"></div>
+        <div class="nav-dot active" data-title="著作版本" onclick="location.href='books.html'"></div>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-home">← 返回首页</a>
+        
+        <h2>五、秦祖永著作</h2>
+        
+        <h3>《桐阴论画》</h3>
+        <p>《桐阴论画初编》成书于同治三年（1864年），《二编》《三编》成书于光绪六年（1880年），刊于光绪八年（1882年）。《初编》三卷，记录明季至道光年间画家，首卷十六人，上下卷各五十二人，最后女性画家四人。《二编》上下卷各六十人（明季至康熙），《三编》上下卷各六十人（雍正至道光）。秦祖永依己见点评，分“神逸妙能”四品，借“大家”“名家”概念区分气韵格律。每位画家后列有小传。书中多四字短句，语言简洁，富有韵律。</p>
+        
+        <h4>《桐阴论画》版本统计</h4>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>年份</th><th>版本</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1864年</td><td>朱墨套印本初编</td></tr>
+                    <tr><td>1866年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1877年</td><td>巾箱套印本</td></tr>
+                    <tr><td>1878年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1879年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1882年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1910年</td><td>上海书画会石印本</td></tr>
+                    <tr><td>1918年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>1925年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>1936年</td><td>世界书局刊朱剑芒辑《艺林名著丛刊》排印本</td></tr>
+                    <tr><td>近代</td><td>余觉抄本</td></tr>
+                    <tr><td>近代</td><td>日本鱼菜园翻刻本</td></tr>
+                    <tr><td>近代</td><td>《画论丛刊》本</td></tr>
+                    <tr><td>近代</td><td>旅顺博物馆藏罗振玉、罗继祖批点本《桐阴论画初编》</td></tr>
+                    <tr><td>近代</td><td>余平点校本</td></tr>
+                    <tr><td>近代</td><td>黄亚卓点校本</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>《桐阴画诀》</h3>
+        <p>又名《绘事津梁》，同治初年为一卷刊本，光绪年间成两卷，后人将原刊一卷整理为上卷，余下两卷为下卷，下卷附《论赏鉴》。专述山水画法，含执笔、用墨，及画石、树、山、水、苔藓等，正文后附批注，为秦祖永对前人理论的总结和个人经验之谈，适合初学入门。</p>
+        
+        <h4>《桐阴画诀》版本统计</h4>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>年份</th><th>版本</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1864年</td><td>《桐阴论画》附刻本</td></tr>
+                    <tr><td>1878年</td><td>《画学心印》附刻本</td></tr>
+                    <tr><td>1910年</td><td>上海书画会石印本</td></tr>
+                    <tr><td>1918年</td><td>扫叶山房本《桐阴论画》附中分为上下卷</td></tr>
+                    <tr><td>1925年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>近代</td><td>中国书画会本</td></tr>
+                    <tr><td>近代</td><td>《藏修书屋》本</td></tr>
+                    <tr><td>近代</td><td>《芋圆丛书》本</td></tr>
+                    <tr><td>近代</td><td>《翠琅玕馆丛书》本</td></tr>
+                    <tr><td>近代</td><td>《美术丛书》本</td></tr>
+                    <tr><td>近代</td><td>台北《中国学术名著第五辑》本</td></tr>
+                    <tr><td>近代</td><td>南京图书馆藏抄本</td></tr>
+                    <tr><td>近代</td><td>《清瘦阁读画十八种》本</td></tr>
+                    <tr><td>近代</td><td>日本翻刻本</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>《画学心印》</h3>
+        <p>编于1853年，成书于1874年，共八卷，摘录晋至清初诸家画学理论，是一本私人丛辑。内含顾恺之《画评》、张彦远《历代名画记》、王维《山水诀》《山水论》、郭熙《画训》、米芾《西园雅集记》、黄公望《山水树石论九则》、赵孟頫《论画》、董其昌《画眼》、龚贤《画诀》、笪重光《画筌》、恽格《瓯香馆画跋》、方薰《山静居论画》等，页眉处有秦祖永批语。</p>
+        
+        <h4>《画学心印》版本统计</h4>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>年份</th><th>版本</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1864年</td><td>家刊本</td></tr>
+                    <tr><td>1878年</td><td>朱墨套印本</td></tr>
+                    <tr><td>1925年</td><td>扫叶山房石印本</td></tr>
+                    <tr><td>1937年</td><td>商务印书馆《万有文库》铅刻本</td></tr>
+                    <tr><td>1968年</td><td>上海商务印书馆《国学基本丛书》排印本</td></tr>
+                    <tr><td>1996年</td><td>上海古籍出版社本</td></tr>
+                    <tr><td>2015年</td><td>新疆电子音像出版社本</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const navDots = document.querySelectorAll('.nav-dot');
+        navDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                navDots.forEach(d => d.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

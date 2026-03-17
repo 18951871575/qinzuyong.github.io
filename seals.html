@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秦祖永 · 印章谱录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5efe6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(200, 180, 150, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 90% 70%, rgba(150, 120, 90, 0.08) 0%, transparent 25%);
+            font-family: "Noto Serif SC", "宋体", "SimSun", serif;
+            color: #2e2b23;
+            line-height: 1.8;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 动态墨迹 */
+        .ink-drop {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 30% 30%, rgba(60, 40, 20, 0.1), transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ink-drop-1 { top: 10%; left: 5%; }
+        .ink-drop-2 { bottom: 15%; right: 8%; width: 400px; height: 400px; animation-delay: -5s; }
+        .ink-drop-3 { top: 40%; right: 15%; width: 200px; height: 200px; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 30px) scale(0.95); }
+        }
+
+        /* 毛笔笔触 */
+        .brush-stroke {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .stroke-1 {
+            top: 20%;
+            left: 0;
+            width: 300px;
+            height: 10px;
+            background: linear-gradient(90deg, transparent, #8b7d6b, transparent);
+            filter: blur(3px);
+            transform: rotate(-5deg);
+            animation: brushMove 15s infinite;
+        }
+
+        .stroke-2 {
+            bottom: 30%;
+            right: 0;
+            width: 400px;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, #7f6e58, transparent);
+            filter: blur(3px);
+            transform: rotate(10deg);
+            animation: brushMove 18s infinite reverse;
+        }
+
+        @keyframes brushMove {
+            0% { transform: translateX(-100%) rotate(-5deg); opacity: 0; }
+            20% { opacity: 0.3; }
+            80% { opacity: 0.3; }
+            100% { transform: translateX(100%) rotate(-5deg); opacity: 0; }
+        }
+
+        /* 研磨动画 */
+        .ink-stone {
+            position: fixed;
+            bottom: 10%;
+            left: 5%;
+            width: 100px;
+            height: 60px;
+            border: 2px solid rgba(139, 125, 107, 0.2);
+            border-radius: 50%;
+            animation: grind 8s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ink-stone::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(60, 40, 20, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: inkMove 8s infinite;
+        }
+
+        @keyframes grind {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            75% { transform: rotate(-5deg) scale(0.95); }
+        }
+
+        @keyframes inkMove {
+            0%, 100% { left: 30%; }
+            50% { left: 70%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 3rem;
+            background-color: rgba(249, 242, 231, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(181, 154, 120, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 返回首页按钮 */
+        .back-home {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #7f6e58;
+            text-decoration: none;
+            border: 1px solid #b59a78;
+            padding: 0.5rem 1.8rem;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            letter-spacing: 0.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-home::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(181, 154, 120, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .back-home:hover {
+            background: #b59a78;
+            color: #f5efe6;
+            transform: translateX(-5px);
+        }
+
+        .back-home:hover::before {
+            left: 100%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 350;
+            margin: 2rem 0 1.5rem;
+            padding-left: 1.2rem;
+            border-left: 6px solid #b59a78;
+            color: #463c2f;
+            font-family: "Noto Serif SC", "华文楷体", serif;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 350;
+            margin: 2.5rem 0 1rem;
+            color: #594e3d;
+            border-bottom: 2px dotted #c7b194;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-indent: 2em;
+            font-size: 1.1rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 印章图片区域 */
+        .seal-images {
+            margin: 2rem 0 3rem;
+        }
+
+        .seal-image-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            justify-content: flex-start;
+        }
+
+        .seal-image-card {
+            background: #faf5eb;
+            border: 1px solid #e2d3be;
+            padding: 1rem;
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.02);
+            transition: all 0.3s;
+            flex: 0 1 auto;
+            width: calc(16.666% - 1.25rem);
+            min-width: 100px;
+        }
+
+        .seal-image-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 8px 8px 16px rgba(0,0,0,0.1);
+            border-color: #b59a78;
+        }
+
+        .seal-image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #ccbb9f;
+            background: #fff;
+        }
+
+        .seal-image-title {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5f4d38;
+            margin-top: 0.5rem;
+            font-family: "Noto Serif SC", serif;
+        }
+
+        /* 右侧悬浮目录 */
+        .side-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #b59a78;
+            opacity: 0.3;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-dot:hover {
+            opacity: 0.9;
+            transform: scale(1.6);
+            background: #8b5a2b;
+        }
+
+        .nav-dot.active {
+            opacity: 1;
+            transform: scale(1.6);
+            background: #8b5a2b;
+            box-shadow: 0 0 15px #b59a78;
+            animation: dotPulse 2s infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 10px #b59a78; }
+            50% { box-shadow: 0 0 20px #b59a78; }
+        }
+
+        .nav-dot::after {
+            content: attr(data-title);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(250, 245, 235, 0.95);
+            padding: 0.4rem 1.2rem;
+            border: 1px solid #b59a78;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #3a3229;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .nav-dot:hover::after {
+            opacity: 1;
+            right: 30px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1000px) {
+            .seal-image-card {
+                width: calc(33.333% - 1rem);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 2rem 1.5rem; margin: 1rem; }
+            .side-nav { right: 0.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            .seal-image-card {
+                width: calc(50% - 0.75rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="ink-drop ink-drop-1"></div>
+    <div class="ink-drop ink-drop-2"></div>
+    <div class="ink-drop ink-drop-3"></div>
+    <div class="brush-stroke stroke-1"></div>
+    <div class="brush-stroke stroke-2"></div>
+    <div class="ink-stone"></div>
+
+    <!-- 右侧悬浮目录 -->
+    <div class="side-nav">
+        <div class="nav-dot" data-title="首页" onclick="location.href='index.html'"></div>
+        <div class="nav-dot" data-title="秦祖永其人" onclick="location.href='life.html'"></div>
+        <div class="nav-dot" data-title="绘画风格" onclick="location.href='style.html'"></div>
+        <div class="nav-dot" data-title="绘画作品" onclick="location.href='works.html'"></div>
+        <div class="nav-dot active" data-title="印章谱录" onclick="location.href='seals.html'"></div>
+        <div class="nav-dot" data-title="著作版本" onclick="location.href='books.html'"></div>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-home">← 返回首页</a>
+        
+        <h2>四、秦祖永印章</h2>
+
+        <!-- 名款印 -->
+        <h3>名款印</h3>
+        <p>秦祖永的名款印，一般以姓名字号、斋馆名号等客观信息入篆，能够凸显印章的凭信属性，用以表示秦祖永对于印章的所有权。姓名字号印占据秦祖永藏印绝大多数，据其印文内容，包括了以姓为印（如“秦”）；以字为印（如“逸芬”）；以号为印（如“邻烟”“邻烟藏物”“邻烟清玩”“逸道人”）：以名为印（如“祖永”“祖永之印”“祖永印信”“祖永小印”）；以名、字连用（如“祖永逸芬”）；以两号连用（如“楞烟外史”）；以姓、号连用（如“秦氏邻烟”）或姓、名共篆一印（如“秦祖永”）。</p>
+
+        <div class="seal-images">
+            <!-- 第一行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan1.jpg" alt="楞烟外史-1"><div class="seal-image-title">楞烟外史-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan2.jpg" alt="楞烟外史-2"><div class="seal-image-title">楞烟外史-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan3.jpg" alt="楞烟外史-3"><div class="seal-image-title">楞烟外史-3</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan4.jpg" alt="楞烟外史-4"><div class="seal-image-title">楞烟外史-4</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan5.jpg" alt="梁溪秦氏"><div class="seal-image-title">梁溪秦氏</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan6.jpg" alt="邻烟-1"><div class="seal-image-title">邻烟-1</div></div>
+            </div>
+            <!-- 第二行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan7.jpg" alt="邻烟-2"><div class="seal-image-title">邻烟-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan8.jpg" alt="邻烟-3"><div class="seal-image-title">邻烟-3</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan9.jpg" alt="邻烟-4"><div class="seal-image-title">邻烟-4</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan10.jpg" alt="邻烟-5"><div class="seal-image-title">邻烟-5</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan11.jpg" alt="邻烟-6"><div class="seal-image-title">邻烟-6</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan12.jpg" alt="邻烟-7"><div class="seal-image-title">邻烟-7</div></div>
+            </div>
+            <!-- 第三行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan13.jpg" alt="邻烟-8"><div class="seal-image-title">邻烟-8</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan14.jpg" alt="秦-1"><div class="seal-image-title">秦-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan15.jpg" alt="秦-2"><div class="seal-image-title">秦-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan16.jpg" alt="秦氏邻烟"><div class="seal-image-title">秦氏邻烟</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan17.jpg" alt="秦祖永印-1"><div class="seal-image-title">秦祖永印-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan18.jpg" alt="秦祖永印-2"><div class="seal-image-title">秦祖永印-2</div></div>
+            </div>
+            <!-- 第四行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan19.jpg" alt="秦祖永印-3"><div class="seal-image-title">秦祖永印-3</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan20.jpg" alt="秦祖永印-4"><div class="seal-image-title">秦祖永印-4</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan21.jpg" alt="桐阴"><div class="seal-image-title">桐阴</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan22.jpg" alt="桐阴馆印-1"><div class="seal-image-title">桐阴馆印-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan23.jpg" alt="桐阴馆印-2"><div class="seal-image-title">桐阴馆印-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan24.jpg" alt="桐阴馆印-3"><div class="seal-image-title">桐阴馆印-3</div></div>
+            </div>
+            <!-- 第五行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan25.jpg" alt="桐阴生-1"><div class="seal-image-title">桐阴生-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan26.jpg" alt="桐阴生-2"><div class="seal-image-title">桐阴生-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan27.jpg" alt="撷芬-1"><div class="seal-image-title">撷芬-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan28.jpg" alt="撷芬-2"><div class="seal-image-title">撷芬-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan29.jpg" alt="叶芬"><div class="seal-image-title">叶芬</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan30.jpg" alt="逸道人-1"><div class="seal-image-title">逸道人-1</div></div>
+            </div>
+            <!-- 第六行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan31.jpg" alt="逸道人-2"><div class="seal-image-title">逸道人-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan32.jpg" alt="逸道人-3"><div class="seal-image-title">逸道人-3</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan33.jpg" alt="逸芬-1"><div class="seal-image-title">逸芬-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan34.jpg" alt="逸芬-2"><div class="seal-image-title">逸芬-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan35.jpg" alt="逸芬-3"><div class="seal-image-title">逸芬-3</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan36.jpg" alt="逸芬-4"><div class="seal-image-title">逸芬-4</div></div>
+            </div>
+            <!-- 第七行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan37.jpg" alt="逸芬-5"><div class="seal-image-title">逸芬-5</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan38.jpg" alt="逸芬-6"><div class="seal-image-title">逸芬-6</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan39.jpg" alt="逸芬-7"><div class="seal-image-title">逸芬-7</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan40.jpg" alt="逸芬-8"><div class="seal-image-title">逸芬-8</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan41.jpg" alt="逸芬-9"><div class="seal-image-title">逸芬-9</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan42.jpg" alt="逸翁"><div class="seal-image-title">逸翁</div></div>
+            </div>
+            <!-- 第八行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan43.jpg" alt="祖永-1"><div class="seal-image-title">祖永-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan44.jpg" alt="祖永-2"><div class="seal-image-title">祖永-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan45.jpg" alt="祖永-3"><div class="seal-image-title">祖永-3</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan46.jpg" alt="祖永-4"><div class="seal-image-title">祖永-4</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan47.jpg" alt="祖永-5"><div class="seal-image-title">祖永-5</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan48.jpg" alt="祖永日利"><div class="seal-image-title">祖永日利</div></div>
+            </div>
+            <!-- 第九行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan49.jpg" alt="祖永私印-1"><div class="seal-image-title">祖永私印-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan50.jpg" alt="祖永私印-2"><div class="seal-image-title">祖永私印-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan51.jpg" alt="祖永私印-3"><div class="seal-image-title">祖永私印-3</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan52.jpg" alt="祖永私印-4"><div class="seal-image-title">祖永私印-4</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan53.jpg" alt="祖永私印-5"><div class="seal-image-title">祖永私印-5</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan54.jpg" alt="祖永小隐"><div class="seal-image-title">祖永小隐</div></div>
+            </div>
+            <!-- 第十行 -->
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/mingkuan55.jpg" alt="祖永印信-1"><div class="seal-image-title">祖永印信-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan56.jpg" alt="祖永印信-2"><div class="seal-image-title">祖永印信-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan57.jpg" alt="祖永之印-1"><div class="seal-image-title">祖永之印-1</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan58.jpg" alt="祖永之印-2"><div class="seal-image-title">祖永之印-2</div></div>
+                <div class="seal-image-card"><img src="images/seal/mingkuan59.jpg" alt="祖永之印-3"><div class="seal-image-title">祖永之印-3</div></div>
+                <div class="seal-image-card" style="visibility: hidden;"></div>
+            </div>
+        </div>
+
+        <!-- 藏鉴印 -->
+        <h3>藏鉴印</h3>
+        <p>其次是秦祖永的藏鉴印，藏鉴印通常由藏家名款(姓名字号、斋馆之名或二者兼备)缀以具体的藏鉴活动、对象而成，因而也具有明确的凭信功能。依照收藏家对于绘画等藏品的观照程度，藏鉴印又可分为收藏印和鉴赏校读印。收藏印是泛指一般性的收藏，重在标识藏品的所有权，常缀以“藏”“收藏”“珍藏”“藏书”“图书”“书籍”“图籍”“金石书画”等字样，如“邻烟藏物”“梁溪秦氏拥书楼收藏书画印”等；鉴赏校读印是指秦祖永将收藏活动中的对藏品的喜爱程度反映在印章中，如“邻烟清玩”“逸芬心赏”“秦祖永宝藏印”等等。</p>
+
+        <div class="seal-images">
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/cangjian1.jpg" alt="梁溪秦氏拥书楼收藏书画印"><div class="seal-image-title">梁溪秦氏拥书楼收藏书画印</div></div>
+                <div class="seal-image-card"><img src="images/seal/cangjian2.jpg" alt="邻烟藏物"><div class="seal-image-title">邻烟藏物</div></div>
+                <div class="seal-image-card"><img src="images/seal/cangjian3.jpg" alt="邻烟清玩"><div class="seal-image-title">邻烟清玩</div></div>
+                <div class="seal-image-card"><img src="images/seal/cangjian4.jpg" alt="秦祖永宝藏印"><div class="seal-image-title">秦祖永宝藏印</div></div>
+                <div class="seal-image-card"><img src="images/seal/cangjian5.jpg" alt="逸芬心赏"><div class="seal-image-title">逸芬心赏</div></div>
+                <div class="seal-image-card"><img src="images/seal/cangjian6.jpg" alt="拥书楼"><div class="seal-image-title">拥书楼</div></div>
+            </div>
+        </div>
+
+        <!-- 闲章 -->
+        <h3>闲章</h3>
+        <p>最后是闲章，秦祖永所使用和收藏的闲章，如“私淑西庐”、“臣有书画癖”、“平生金石结良朋”、“书癖”、“茶熟香温且自看”等，即从多维度反映出其艺术宗尚、收藏兴趣与精神追求。这些闲章远远超出了简单的物权标识功能，更可被视作其艺术观念与审美取向的物质化凝结。</p>
+
+        <div class="seal-images">
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/xian1.jpg" alt="茶熟香温且自看"><div class="seal-image-title">茶熟香温且自看</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian2.jpg" alt="臣有书画癖"><div class="seal-image-title">臣有书画癖</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian3.jpg" alt="丹青不知老将至"><div class="seal-image-title">丹青不知老将至</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian4.jpg" alt="家在梁溪深处"><div class="seal-image-title">家在梁溪深处</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian5.jpg" alt="家在桃溪深处"><div class="seal-image-title">家在桃溪深处</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian6.jpg" alt="平生金石结良朋"><div class="seal-image-title">平生金石结良朋</div></div>
+            </div>
+            <div class="seal-image-row">
+                <div class="seal-image-card"><img src="images/seal/xian7.jpg" alt="晴窗一日几回看"><div class="seal-image-title">晴窗一日几回看</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian8.jpg" alt="声白"><div class="seal-image-title">声白</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian9.jpg" alt="书癖"><div class="seal-image-title">书癖</div></div>
+                <div class="seal-image-card"><img src="images/seal/xian10.jpg" alt="私淑西庐"><div class="seal-image-title">私淑西庐</div></div>
+                <div class="seal-image-card" style="visibility: hidden;"></div>
+                <div class="seal-image-card" style="visibility: hidden;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navDots = document.querySelectorAll('.nav-dot');
+        navDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                navDots.forEach(d => d.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

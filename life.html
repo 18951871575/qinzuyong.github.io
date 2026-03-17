@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秦祖永 · 其人</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5efe6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(200, 180, 150, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 90% 70%, rgba(150, 120, 90, 0.08) 0%, transparent 25%);
+            font-family: "Noto Serif SC", "宋体", "SimSun", serif;
+            color: #2e2b23;
+            line-height: 1.8;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 动态墨迹 */
+        .ink-drop {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 30% 30%, rgba(60, 40, 20, 0.1), transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ink-drop-1 { top: 10%; left: 5%; }
+        .ink-drop-2 { bottom: 15%; right: 8%; width: 400px; height: 400px; animation-delay: -5s; }
+        .ink-drop-3 { top: 40%; right: 15%; width: 200px; height: 200px; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 30px) scale(0.95); }
+        }
+
+        /* 毛笔笔触 */
+        .brush-stroke {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .stroke-1 {
+            top: 20%;
+            left: 0;
+            width: 300px;
+            height: 10px;
+            background: linear-gradient(90deg, transparent, #8b7d6b, transparent);
+            filter: blur(3px);
+            transform: rotate(-5deg);
+            animation: brushMove 15s infinite;
+        }
+
+        .stroke-2 {
+            bottom: 30%;
+            right: 0;
+            width: 400px;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, #7f6e58, transparent);
+            filter: blur(3px);
+            transform: rotate(10deg);
+            animation: brushMove 18s infinite reverse;
+        }
+
+        @keyframes brushMove {
+            0% { transform: translateX(-100%) rotate(-5deg); opacity: 0; }
+            20% { opacity: 0.3; }
+            80% { opacity: 0.3; }
+            100% { transform: translateX(100%) rotate(-5deg); opacity: 0; }
+        }
+
+        /* 研磨动画 */
+        .ink-stone {
+            position: fixed;
+            bottom: 10%;
+            left: 5%;
+            width: 100px;
+            height: 60px;
+            border: 2px solid rgba(139, 125, 107, 0.2);
+            border-radius: 50%;
+            animation: grind 8s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ink-stone::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(60, 40, 20, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: inkMove 8s infinite;
+        }
+
+        @keyframes grind {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            75% { transform: rotate(-5deg) scale(0.95); }
+        }
+
+        @keyframes inkMove {
+            0%, 100% { left: 30%; }
+            50% { left: 70%; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 3rem;
+            background-color: rgba(249, 242, 231, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(181, 154, 120, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 返回首页按钮 */
+        .back-home {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #7f6e58;
+            text-decoration: none;
+            border: 1px solid #b59a78;
+            padding: 0.5rem 1.8rem;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            letter-spacing: 0.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-home::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(181, 154, 120, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .back-home:hover {
+            background: #b59a78;
+            color: #f5efe6;
+            transform: translateX(-5px);
+        }
+
+        .back-home:hover::before {
+            left: 100%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 350;
+            margin: 2rem 0 1.5rem;
+            padding-left: 1.2rem;
+            border-left: 6px solid #b59a78;
+            color: #463c2f;
+            font-family: "Noto Serif SC", "华文楷体", serif;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-indent: 2em;
+            font-size: 1.1rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 右侧悬浮目录 */
+        .side-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #b59a78;
+            opacity: 0.3;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-dot:hover {
+            opacity: 0.9;
+            transform: scale(1.6);
+            background: #8b5a2b;
+        }
+
+        .nav-dot.active {
+            opacity: 1;
+            transform: scale(1.6);
+            background: #8b5a2b;
+            box-shadow: 0 0 15px #b59a78;
+            animation: dotPulse 2s infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 10px #b59a78; }
+            50% { box-shadow: 0 0 20px #b59a78; }
+        }
+
+        .nav-dot::after {
+            content: attr(data-title);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(250, 245, 235, 0.95);
+            padding: 0.4rem 1.2rem;
+            border: 1px solid #b59a78;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #3a3229;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .nav-dot:hover::after {
+            opacity: 1;
+            right: 30px;
+        }
+
+        /* 手机适配 */
+        @media (max-width: 700px) {
+            .container { padding: 2rem 1.5rem; margin: 1rem; }
+            .side-nav { right: 0.5rem; }
+            h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="ink-drop ink-drop-1"></div>
+    <div class="ink-drop ink-drop-2"></div>
+    <div class="ink-drop ink-drop-3"></div>
+    <div class="brush-stroke stroke-1"></div>
+    <div class="brush-stroke stroke-2"></div>
+    <div class="ink-stone"></div>
+
+    <!-- 右侧悬浮目录 -->
+    <div class="side-nav">
+        <div class="nav-dot" data-title="首页" onclick="location.href='index.html'"></div>
+        <div class="nav-dot active" data-title="秦祖永其人" onclick="location.href='life.html'"></div>
+        <div class="nav-dot" data-title="绘画风格" onclick="location.href='style.html'"></div>
+        <div class="nav-dot" data-title="绘画作品" onclick="location.href='works.html'"></div>
+        <div class="nav-dot" data-title="印章谱录" onclick="location.href='seals.html'"></div>
+        <div class="nav-dot" data-title="著作版本" onclick="location.href='books.html'"></div>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-home">← 返回首页</a>
+        
+        <h2>一、秦祖永其人</h2>
+        <p>秦祖永，生于道光五年（1825年），卒于光绪十年（1884年），江苏梁溪(今无锡)人，字逸芬，又字撷芬，号桐阴、桐阴生、逸道人、楞烟、邻烟、邻烟外史等。秦祖永曾在大梁(今河南开封)为官，后担任广东碧甲盐场大使。秦祖永研究画学理论，同时善书画，在博览诸家的同时跟随王时敏，颇得其髓。《清史稿》评其画“祖永画亦并有法”。秦祖永喜好收藏，精于鉴赏，著有《桐阴论画》《桐阴画诀》，编纂《画学心印》《七家印跋》等。</p>
+    </div>
+
+    <script>
+        const navDots = document.querySelectorAll('.nav-dot');
+        navDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                navDots.forEach(d => d.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
